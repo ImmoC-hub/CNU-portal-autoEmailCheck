@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>포털 OTP 자동 입력</title>
+<style>
+  body { width: 280px; margin: 16px; font: 14px/1.5 system-ui, sans-serif; }
+  button { padding: 6px 12px; font: inherit; }
+  label { display: flex; gap: 8px; align-items: center; margin-top: 14px; }
+  small { display: block; margin-top: 14px; color: #666; }
+</style>
+<div id="status" role="status">확인 중…</div>
+<button id="toggle" hidden></button>
+<label><input type="checkbox" id="autoSubmit"> 입력 후 확인 버튼까지 누르기</label>
+<small>이 크롬을 쓸 수 있는 사람은 2차 인증도 통과할 수 있어요. 화면 잠금을 켜고, 공용 PC에는 설치하지 마세요.</small>
+<script src="popup.js"></script>
+</html>

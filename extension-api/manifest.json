@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "충남대 포털 OTP 자동 입력 (비공식)",
+  "version": "2.0.0",
+  "description": "포털 2차 인증 화면에서 Gmail로 온 OTP를 찾아 자동으로 입력합니다. 충남대학교 공식 프로그램이 아닙니다.",
+  "minimum_chrome_version": "111",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4YitZt3GwmmhnMOMKdjuyBRmx0HMHxAhyDaVOJVclIz8VGZKZ1UqltFcyQX5aF2RHpxFPNbOUCSzx/F6BJhc4vIqaRPblQv7F8WLOwlku4fLDbBp2vXzaJMO8pqMClENAbZU+5WnTn8yDV5E720q8lCUn7hC8WqyjAnR0uuY+Vaxu9LzDvJhZZT8Bv6v6n/fcWmdIl/zbRdmOGblHmDtMbZmPzUCPDbSwF5DTswlbJ19FKUKpWeK1TVrFwnG3i3qirPxLr9IDOmAUohBHPg7vq24ci9s69Fa20fI1C6Ino0WV7mSz7A991nxQQes8u7Xa4Bz7O+o6X0Wi9OxBbv9oQIDAQAB",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["identity", "storage"],
+  "oauth2": {
+    "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/gmail.readonly"]
+  },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://portal.cnu.ac.kr/proc/Login.eps*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }, "default_title": "포털 OTP 자동 입력" }
+}

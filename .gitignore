@@ -1,0 +1,4 @@
+*.pem
+*.zip
+client_secret*.json
+.claude/
